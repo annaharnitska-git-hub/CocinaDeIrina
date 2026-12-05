@@ -229,7 +229,7 @@ window.TRANSLATIONS = {
       revPhoto: "Foto de tu pedido (opcional)",
       revConsent: "Doy mi permiso expreso para publicar mi reseña y foto (si adjunto una) en la web tras revisión. *",
       revSubmit: "Enviar reseña",
-      revThanks: "¡Gracias por tu reseña! Irina la revisará muy pronto antes de publicarla.",
+      revThanks: "¡Gracias por tu reseña! Ya se ha guardado y enviado a Irina.",
       rev_1: {
         text: "Pedimos el pescado al horno con verduras para una comida en casa y llegó calentito, en su punto y con un sabor casero increíble. Las patatas absorbieron todo el jugo del pescado y el limón. ¡Repetiremos seguro!"
       },
@@ -520,7 +520,7 @@ window.TRANSLATIONS = {
       revPhoto: "Фото вашого замовлення (необов’язково)",
       revConsent: "Даю згоду на публікацію відгуку та фото (якщо додано) після перевірки. *",
       revSubmit: "Надіслати відгук",
-      revThanks: "Дякуємо за відгук! Ірина перегляне його перед публікацією.",
+      revThanks: "Дякуємо за відгук! Його збережено, надіслано Ірині та додано на сторінку.",
       rev_1: {
         text: "Замовляли запечену рибу з овочами до сімейного обіду — привезли ще гарячою, неймовірно ніжною і по-справжньому домашньою. Картопля просочилася соком риби й лимона. Точно замовлятимемо ще!"
       },
@@ -811,7 +811,7 @@ window.TRANSLATIONS = {
       revPhoto: "Photo of your order (optional)",
       revConsent: "I give explicit consent to publish my review and attached photo on the website after moderation. *",
       revSubmit: "Submit Review",
-      revThanks: "Thank you for your review! Irina will review it before publishing.",
+      revThanks: "Thank you for your review! It has been saved, sent to Irina, and added to the page.",
       rev_1: {
         text: "We ordered the baked fish with vegetables for a family lunch and it arrived hot, tender, and full of true homemade flavor. The potatoes soaked up all the lemon and fish juices. We will definitely order again!"
       },
@@ -1102,7 +1102,7 @@ window.TRANSLATIONS = {
       revPhoto: "Foto Ihrer Bestellung (optional)",
       revConsent: "Ich stimme ausdrücklich der Veröffentlichung meiner Bewertung und meines Fotos nach Prüfung zu. *",
       revSubmit: "Bewertung absenden",
-      revThanks: "Vielen Dank! Irina prüft Ihre Bewertung in Kürze.",
+      revThanks: "Vielen Dank! Ihre Bewertung wurde gespeichert, an Irina gesendet und hinzugefügt.",
       rev_1: {
         text: "Wir haben den Ofenfisch mit Gemüse zum Familienessen bestellt – er kam heiß, zart und unglaublich aromatisch an. Die Kartoffeln hatten den ganzen Zitronen- und Fischsaft aufgenommen!"
       },
@@ -1393,7 +1393,7 @@ window.TRANSLATIONS = {
       revPhoto: "Photo de votre plat (optionnel)",
       revConsent: "J'accepte expressément la publication de mon avis et de ma photo après modération. *",
       revSubmit: "Envoyer l'avis",
-      revThanks: "Merci pour votre avis ! Irina le validera très bientôt.",
+      revThanks: "Merci pour votre avis ! Il a été enregistré, envoyé à Irina et ajouté à la page.",
       rev_1: {
         text: "Nous avons commandé le poisson au four avec légumes : arrivé bien chaud, fondant et délicieux. Les pommes de terre avaient absorbé tout le jus au citron. Un vrai délice maison !"
       },
@@ -1684,7 +1684,7 @@ window.TRANSLATIONS = {
       revPhoto: "Фото вашего заказа (необязательно)",
       revConsent: "Даю согласие на публикацию отзыва и фото (если прикреплено) после проверки. *",
       revSubmit: "Отправить отзыв",
-      revThanks: "Спасибо за отзыв! Ирина проверит его перед публикацией.",
+      revThanks: "Спасибо за отзыв! Он сохранён, отправлен Ирине и добавлен на страницу.",
       rev_1: {
         text: "Заказывали запечённую рыбу с овощами к семейному обеду — привезли горячей, нежной и по-настоящему домашней. Картофель пропитался соком рыбы и лимона. Обязательно закажем снова!"
       },

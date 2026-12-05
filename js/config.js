@@ -17,8 +17,8 @@ window.SITE_CONFIG = {
   // Usuario de Telegram (sin '@', ej: 'cocina_de_irina')
   telegramUsername: "cocina_de_irina",
 
-  // Correo donde llegan las notificaciones (usado en la guía de Google Sheets)
-  notificationEmail: "irina.cocina.valencia@example.com",
+  // Correo donde llegan las notificaciones en tiempo real (FormSubmit + Google Sheets)
+  notificationEmail: "ag0689334@gmail.com",
 
   // Enlaces a redes sociales
   socials: {

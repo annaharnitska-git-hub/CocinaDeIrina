@@ -20,7 +20,9 @@
 
   let favorites = loadJson(STORAGE_KEYS.favs, []);
   let uploadedCustomPhoto = null; // { name, dataUrl }
+  let uploadedCustomRawFile = null;
   let uploadedReviewPhoto = null; // { name, dataUrl }
+  let uploadedReviewRawFile = null;
   let selectedReviewRating = 5;
   let activePreorderDish = null;
 
@@ -366,13 +368,19 @@
     const track = document.getElementById("reviewsTrack");
     if (!track) return;
 
-    track.innerHTML = DATA.reviews
+    const userReviews = loadJson(STORAGE_KEYS.reviews, []);
+    const allReviews = [...userReviews, ...DATA.reviews];
+
+    track.innerHTML = allReviews
       .map((rev) => {
-        const textObj = t(`reviews.${rev.i18nKey}`);
-        const stars = "★".repeat(rev.rating) + "☆".repeat(5 - rev.rating);
-        const photoHtml = rev.photo
+        const textContent = rev.i18nKey ? t(`reviews.${rev.i18nKey}`).text : rev.text;
+        const rating = Number(rev.rating) || 5;
+        const stars = "★".repeat(rating) + "☆".repeat(5 - rating);
+        const imgSrc = rev.photo || rev.photoBase64 || "";
+        const dateStr = rev.date || (rev.createdAt ? rev.createdAt.slice(0, 10) : "");
+        const photoHtml = imgSrc
           ? `<div class="review-photo-wrap">
-               <img src="${escapeHtml(rev.photo)}" alt="Pedido real de ${escapeHtml(rev.name)}" loading="lazy" data-lightbox-src="${escapeHtml(rev.photo)}" data-lightbox-cap="${escapeHtml(rev.name)} · ${escapeHtml(rev.neighborhood)}" />
+               <img src="${escapeHtml(imgSrc)}" alt="Pedido real de ${escapeHtml(rev.name)}" loading="lazy" data-lightbox-src="${escapeHtml(imgSrc)}" data-lightbox-cap="${escapeHtml(rev.name)} · ${escapeHtml(rev.neighborhood || "Valencia")}" />
                <span class="consent-badge">✓ ${escapeHtml(t("reviews.consentBadge"))}</span>
              </div>`
           : "";
@@ -382,11 +390,11 @@
             <div class="review-top">
               <div>
                 <div class="review-author">${escapeHtml(rev.name)}</div>
-                <div class="review-meta">${escapeHtml(rev.neighborhood)} · ${escapeHtml(rev.date)}</div>
+                <div class="review-meta">${escapeHtml(rev.neighborhood || "Valencia")} · ${escapeHtml(dateStr)}</div>
               </div>
-              <div class="stars" aria-label="${rev.rating} de 5">${stars}</div>
+              <div class="stars" aria-label="${rating} de 5">${stars}</div>
             </div>
-            <p class="review-text">“${escapeHtml(textObj.text)}”</p>
+            <p class="review-text">“${escapeHtml(textContent)}”</p>
             ${photoHtml}
           </article>
         `;
@@ -568,6 +576,7 @@
       photoInput.addEventListener("change", async () => {
         const file = photoInput.files && photoInput.files[0];
         if (!file) return;
+        uploadedCustomRawFile = file;
         const compressed = await compressImageFile(file);
         if (compressed) {
           uploadedCustomPhoto = compressed;
@@ -582,6 +591,7 @@
     if (photoClear) {
       photoClear.addEventListener("click", () => {
         uploadedCustomPhoto = null;
+        uploadedCustomRawFile = null;
         if (photoInput) photoInput.value = "";
         if (photoPreviewWrap) photoPreviewWrap.hidden = true;
         updateBuilderSummary();
@@ -638,7 +648,7 @@
           consent: true
         };
 
-        await dispatchOrderPayload(payload);
+        await dispatchOrderPayload(payload, uploadedCustomRawFile);
 
         // Guardar enlace de WhatsApp por si el cliente también desea enviar el resumen directo
         const waSummary =
@@ -672,26 +682,78 @@
     }
   }
 
-  // --- Envío a Google Sheets (Apps Script) + respaldo en localStorage ---
-  async function dispatchOrderPayload(payload) {
+  // --- Envío en tiempo real al Email (FormSubmit) + Google Sheets + respaldo local ---
+  async function dispatchOrderPayload(payload, rawFile = null) {
     // 1. Guardar copia local para el panel de Irina
     const orders = loadJson(STORAGE_KEYS.orders, []);
     orders.unshift(payload);
     saveJson(STORAGE_KEYS.orders, orders.slice(0, 50));
 
-    // 2. Enviar a Google Apps Script si la URL está configurada en js/config.js
+    const tasks = [];
+
+    // 2. Envío directo e inmediato al correo electrónico de Irina (FormSubmit AJAX)
+    if (CFG.notificationEmail && CFG.notificationEmail.includes("@")) {
+      const formData = new FormData();
+      const subjectMap = {
+        custom_dish: `Nuevo Custom Dish de ${payload.clientName || "Cliente"} · Cocina de Irina`,
+        menu_preorder: `Nueva reserva de ${payload.dishName || "Plato"} · Cocina de Irina`,
+        pending_review: `Nueva reseña de ${payload.name || "Cliente"} · Cocina de Irina`
+      };
+      formData.append("_subject", subjectMap[payload.type] || "Nueva solicitud · Cocina de Irina");
+      formData.append("_template", "table");
+      formData.append("_captcha", "false");
+
+      formData.append("Tipo", payload.type || "");
+      formData.append("Fecha_Envio", payload.createdAt || new Date().toISOString());
+      formData.append("Idioma", payload.language || currentLang);
+
+      if (payload.clientName || payload.name) formData.append("Nombre", payload.clientName || payload.name);
+      if (payload.clientPhone) formData.append("Telefono", payload.clientPhone);
+      if (payload.contactChannel) formData.append("Canal_Preferido", payload.contactChannel);
+      if (payload.deliveryMode) formData.append("Modalidad", payload.deliveryMode);
+      if (payload.postalCode) formData.append("Codigo_Postal", payload.postalCode);
+      if (payload.dishName) formData.append("Plato", payload.dishName);
+      if (payload.price) formData.append("Precio", payload.price);
+      if (payload.dishBase) formData.append("Base_Plato", payload.dishBase);
+      if (payload.prepMethod) formData.append("Preparacion", payload.prepMethod);
+      if (payload.servings) formData.append("Personas", payload.servings);
+      if (payload.addons) formData.append("Extras", payload.addons);
+      if (payload.preferredDate) formData.append("Fecha_Deseada", payload.preferredDate);
+      if (payload.preferredTime) formData.append("Hora_Deseada", payload.preferredTime);
+      if (payload.budget) formData.append("Presupuesto", payload.budget);
+      if (payload.allergies) formData.append("Alergias", payload.allergies);
+      if (payload.wishes) formData.append("Deseos_Notas", payload.wishes);
+      if (payload.neighborhood) formData.append("Zona", payload.neighborhood);
+      if (payload.rating) formData.append("Valoracion", `${payload.rating}/5`);
+      if (payload.text) formData.append("Opinion", payload.text);
+      formData.append("Consentimiento", payload.consent ? "SI" : "NO");
+
+      if (rawFile) {
+        formData.append("attachment", rawFile, rawFile.name);
+      }
+
+      tasks.push(
+        fetch(`https://formsubmit.co/ajax/${encodeURIComponent(CFG.notificationEmail)}`, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: formData
+        }).catch((err) => console.warn("Email delivery warning:", err))
+      );
+    }
+
+    // 3. Enviar también a Google Apps Script si la URL está configurada en js/config.js
     if (CFG.googleScriptUrl && CFG.googleScriptUrl.startsWith("http")) {
-      try {
-        await fetch(CFG.googleScriptUrl, {
+      tasks.push(
+        fetch(CFG.googleScriptUrl, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
-        });
-      } catch (err) {
-        console.warn("Google Script webhook fallback:", err);
-      }
+        }).catch((err) => console.warn("Google Script webhook fallback:", err))
+      );
     }
+
+    await Promise.all(tasks);
   }
 
   // --- Postal Code Checker ---
@@ -836,8 +898,10 @@
       photoInput.addEventListener("change", async () => {
         const file = photoInput.files && photoInput.files[0];
         if (file) {
+          uploadedReviewRawFile = file;
           uploadedReviewPhoto = await compressImageFile(file, 700);
         } else {
+          uploadedReviewRawFile = null;
           uploadedReviewPhoto = null;
         }
       });
@@ -862,9 +926,14 @@
           return;
         }
 
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+
         const reviewPayload = {
+          id: `user-rev-${Date.now()}`,
           type: "pending_review",
           createdAt: new Date().toISOString(),
+          date: getTodayIso(),
           name,
           neighborhood: zone || "Valencia",
           rating: selectedReviewRating,
@@ -872,19 +941,34 @@
           photoName: uploadedReviewPhoto ? uploadedReviewPhoto.name : "",
           photoBase64: uploadedReviewPhoto ? uploadedReviewPhoto.dataUrl : "",
           consent: true,
-          status: "pending_moderation"
+          status: "published"
         };
 
-        const pending = loadJson(STORAGE_KEYS.reviews, []);
-        pending.unshift(reviewPayload);
-        saveJson(STORAGE_KEYS.reviews, pending.slice(0, 30));
+        const savedReviews = loadJson(STORAGE_KEYS.reviews, []);
+        savedReviews.unshift(reviewPayload);
+        saveJson(STORAGE_KEYS.reviews, savedReviews.slice(0, 30));
 
-        await dispatchOrderPayload(reviewPayload);
+        // Mostrar inmediatamente en el carrusel de reseñas de la página
+        renderReviews();
+        const track = document.getElementById("reviewsTrack");
+        if (track) track.scrollTo({ left: 0, behavior: "smooth" });
+
+        await dispatchOrderPayload(reviewPayload, uploadedReviewRawFile);
 
         okEl.textContent = t("reviews.revThanks");
         okEl.hidden = false;
         form.reset();
         uploadedReviewPhoto = null;
+        uploadedReviewRawFile = null;
+        selectedReviewRating = 5;
+        if (picker) {
+          picker.querySelectorAll("button").forEach((b) => b.classList.add("active"));
+        }
+        if (submitBtn) submitBtn.disabled = false;
+
+        setTimeout(() => {
+          document.getElementById("reviewModal").hidden = true;
+        }, 1200);
       });
     }
   }
@@ -937,10 +1021,13 @@
         : `<h4>${escapeHtml(t("admin.reviewsTab"))} (${pendingReviews.length})</h4>` +
           pendingReviews
             .map(
-              (r) => `
-            <div class="admin-entry">
-              <strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.neighborhood)}) · ${"★".repeat(r.rating)}<br/>
-              <p style="margin:0.3rem 0;">${escapeHtml(r.text)}</p>
+              (r, idx) => `
+            <div class="admin-entry" style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
+              <div>
+                <strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.neighborhood)}) · ${"★".repeat(r.rating)}<br/>
+                <p style="margin:0.3rem 0;">${escapeHtml(r.text)}</p>
+              </div>
+              <button type="button" class="btn-link-danger" data-delete-review="${idx}">${escapeHtml(t("favorites.remove"))}</button>
             </div>`
             )
             .join("");
@@ -954,6 +1041,17 @@
       <div class="admin-list">${ordersHtml}</div>
       ${revHtml}
     `;
+
+    body.querySelectorAll("[data-delete-review]").forEach((delBtn) => {
+      delBtn.addEventListener("click", () => {
+        const idx = Number(delBtn.dataset.deleteReview);
+        const list = loadJson(STORAGE_KEYS.reviews, []);
+        list.splice(idx, 1);
+        saveJson(STORAGE_KEYS.reviews, list);
+        renderReviews();
+        renderAdminBody();
+      });
+    });
 
     const csvBtn = document.getElementById("exportCsvBtn");
     if (csvBtn) {
