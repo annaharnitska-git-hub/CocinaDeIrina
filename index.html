@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cocina de Irina · Comida Casera en Valencia</title>
+  <meta name="description" content="Comida casera hecha con cariño en Valencia y provincia. Pescado al horno, pescado relleno, pescado frito y platos personalizados a tu gusto." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Cocina de Irina">
+        <svg class="brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="#FFF8EC" stroke="#1E1B18" stroke-width="2" />
+          <circle cx="24" cy="24" r="16" fill="#F4B41A" fill-opacity="0.22" stroke="#C9972B" stroke-width="1.5" stroke-dasharray="3 2" />
+          <!-- Warm sun / dish arch -->
+          <path d="M11 27C11 20.5 16.8 15 24 15C31.2 15 37 20.5 37 27" stroke="#E86A24" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Stylized fish silhouette -->
+          <path d="M15 26C19 22.5 26.5 22.5 31 26C26.5 29.5 19 29.5 15 26Z" fill="#C83E2B" stroke="#1E1B18" stroke-width="1.4" stroke-linejoin="round" />
+          <path d="M31 26L35 23V29L31 26Z" fill="#E86A24" stroke="#1E1B18" stroke-width="1.4" stroke-linejoin="round" />
+          <circle cx="19" cy="25.6" r="1" fill="#FFF8EC" />
+          <!-- Fresh herb leaf -->
+          <path d="M23 14.5C23 11.5 25.5 9.5 28.5 9.5C28.5 12.5 26 14.5 23 14.5Z" fill="#3B7A47" stroke="#1E1B18" stroke-width="1.2" />
+          <!-- Plate line -->
+          <path d="M12 33H36" stroke="#5C3A21" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Cocina de Irina</span>
+          <span class="brand-tag">Valencia · Homemade</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Principal">
+        <a href="#menu" data-i18n="nav.menu">Menú</a>
+        <a href="#custom-dish" data-i18n="nav.custom">Crear plato</a>
+        <a href="#seasonal" data-i18n="nav.seasonal">Temporada</a>
+        <a href="#about" data-i18n="nav.about">Sobre Irina</a>
+        <a href="#delivery" data-i18n="nav.delivery">Entrega</a>
+        <a href="#reviews" data-i18n="nav.reviews">Reseñas</a>
+        <a href="#contact" data-i18n="nav.contact">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switcher" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn active" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="uk">UK</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="de">DE</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        </div>
+
+        <button type="button" class="fav-header-btn" id="openFavoritesBtn" aria-label="Favoritos">
+          <span class="heart-icon" aria-hidden="true">♥</span>
+          <span class="fav-count" id="favCountBadge">0</span>
+        </button>
+
+        <a href="#custom-dish" class="btn btn-primary btn-sm header-order-cta" data-i18n="nav.orderBtn">Pedir ahora</a>
+
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
+      <div class="mobile-nav-links">
+        <a href="#menu" data-i18n="nav.menu">Menú</a>
+        <a href="#custom-dish" data-i18n="nav.custom">Crear plato</a>
+        <a href="#seasonal" data-i18n="nav.seasonal">Temporada</a>
+        <a href="#about" data-i18n="nav.about">Sobre Irina</a>
+        <a href="#delivery" data-i18n="nav.delivery">Entrega</a>
+        <a href="#reviews" data-i18n="nav.reviews">Reseñas</a>
+        <a href="#contact" data-i18n="nav.contact">Contacto</a>
+      </div>
+      <div class="mobile-lang-row">
+        <button type="button" class="lang-btn active" data-lang="es">ES</button>
+        <button type="button" class="lang-btn" data-lang="uk">UK</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="de">DE</button>
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill-badge badge-orange" data-i18n="hero.badge">Cocina casera en Valencia y provincia</span>
+          <h1 class="hero-title" data-i18n="hero.title">Comida casera hecha con alma y sabor real</h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Platos recién preparados en nuestra cocina familiar con pescado fresco del mercado, verduras de la huerta valenciana y el cariño de mamá. Sin conservantes, directos a tu mesa.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#menu" class="btn btn-primary btn-lg" data-i18n="hero.ctaMenu">Ver nuestro menú</a>
+            <a href="#custom-dish" class="btn btn-secondary btn-lg" data-i18n="hero.ctaCustom">Crear mi plato</a>
+          </div>
+
+          <div class="hero-story-card">
+            <div class="story-accent-bar"></div>
+            <div>
+              <h2 class="story-title" data-i18n="hero.storyTitle">El sabor de casa, sin que tengas que cocinar</h2>
+              <p class="story-text" data-i18n="hero.storyText">
+                ¿Te apetece un pescado jugoso al horno, un plato tradicional relleno o algo especial que llevas días deseando? Yo lo cocino para ti desde cero, como para mi propia familia.
+              </p>
+            </div>
+          </div>
+
+          <div class="trust-row">
+            <div class="trust-item">
+              <span class="trust-icon bg-green-soft">🌿</span>
+              <div>
+                <strong data-i18n="hero.trust1Title">100% Casero</strong>
+                <span data-i18n="hero.trust1Desc">Sin aditivos ni congelados</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon bg-orange-soft">🛵</span>
+              <div>
+                <strong data-i18n="hero.trust2Title">Entrega Valencia</strong>
+                <span data-i18n="hero.trust2Desc">Capital y toda la provincia</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon bg-gold-soft">✨</span>
+              <div>
+                <strong data-i18n="hero.trust3Title">Bajo pedido</strong>
+                <span data-i18n="hero.trust3Desc">Adaptado a tus gustos y alergias</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo-frame">
+            <img src="photo_2026-12-06_00-12-35.jpg" alt="Pescado al horno con verduras casero de Cocina de Irina" class="hero-main-img" />
+            <div class="hero-floating-review">
+              <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+              <span data-i18n="hero.ratingLabel">4.9 / 5 · Clientes reales en Valencia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Highlights Bar -->
+    <section class="popular-strip">
+      <div class="container">
+        <div class="section-head-inline">
+          <div>
+            <span class="eyebrow" data-i18n="popular.eyebrow">Lo más pedido</span>
+            <h2 class="section-title-sm" data-i18n="popular.title">Favoritos de la cocina de Irina</h2>
+          </div>
+          <a href="#menu" class="text-link" data-i18n="popular.viewAll">Ir al menú completo →</a>
+        </div>
+        <div class="popular-mini-grid" id="popularMiniGrid"></div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="section-pad" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="menu.eyebrow">Menú artesanal</span>
+          <h2 class="section-title" data-i18n="menu.title">Nuestros platos caseros</h2>
+          <p class="section-subtitle" data-i18n="menu.subtitle">
+            Cada plato se prepara el mismo día con ingredientes frescos. Precios especiales de lanzamiento.
+          </p>
+        </div>
+
+        <div class="dish-grid" id="dishGrid"></div>
+      </div>
+    </section>
+
+    <!-- Seasonal Offers -->
+    <section class="section-pad section-warm-tint" id="seasonal">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow eyebrow-red" data-i18n="seasonal.eyebrow">Ediciones especiales</span>
+          <h2 class="section-title" data-i18n="seasonal.title">Propuestas de temporada y fiestas</h2>
+          <p class="section-subtitle" data-i18n="seasonal.subtitle">
+            Menús pensados para Navidad, Pascua, cumpleaños y comidas familiares en Valencia sin estrés en la cocina.
+          </p>
+        </div>
+
+        <div class="seasonal-grid" id="seasonalGrid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Custom Dish Builder -->
+    <section class="section-pad" id="custom-dish">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow eyebrow-green" data-i18n="builder.eyebrow">Constructor interactivo</span>
+          <h2 class="section-title" data-i18n="builder.title">Crea tu plato casero ideal</h2>
+          <p class="section-subtitle" data-i18n="builder.subtitle">
+            Responde estas sencillas preguntas o escribe exactamente lo que te apetece. Irina revisará tu solicitud y te confirmará fecha, precio y detalles.
+          </p>
+        </div>
+
+        <!-- Builder Layout -->
+        <div class="builder-layout" id="builderFormWrapper">
+          <form class="builder-form" id="customDishForm" novalidate>
+            <!-- Question 1 -->
+            <div class="builder-block">
+              <h3 class="builder-q" data-i18n="builder.q1">1. ¿Qué te gustaría pedir?</h3>
+              <div class="option-pills" data-group="dishBase">
+                <button type="button" class="pill-choice active" data-value="fish" data-i18n="builder.q1_opts.fish">Pescado</button>
+                <button type="button" class="pill-choice" data-value="meat" data-i18n="builder.q1_opts.meat">Carne</button>
+                <button type="button" class="pill-choice" data-value="veg" data-i18n="builder.q1_opts.veg">Plato de verduras</button>
+                <button type="button" class="pill-choice" data-value="other" data-i18n="builder.q1_opts.other">Otro plato casero</button>
+              </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="builder-block">
+              <h3 class="builder-q" data-i18n="builder.q2">2. ¿Cómo lo preparamos?</h3>
+              <div class="option-pills" data-group="prepMethod">
+                <button type="button" class="pill-choice active" data-value="baked" data-i18n="builder.q2_opts.baked">Al horno</button>
+                <button type="button" class="pill-choice" data-value="fried" data-i18n="builder.q2_opts.fried">Frito / Dorado</button>
+                <button type="button" class="pill-choice" data-value="stuffed" data-i18n="builder.q2_opts.stuffed">Relleno</button>
+                <button type="button" class="pill-choice" data-value="other" data-i18n="builder.q2_opts.other">Otro método</button>
+              </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="builder-block">
+              <h3 class="builder-q" data-i18n="builder.q3">3. ¿Para cuántas personas?</h3>
+              <div class="option-pills" data-group="servings">
+                <button type="button" class="pill-choice" data-value="p1" data-i18n="builder.q3_opts.p1">Para 1 persona</button>
+                <button type="button" class="pill-choice active" data-value="p2_3" data-i18n="builder.q3_opts.p2_3">Para 2–3 personas</button>
+                <button type="button" class="pill-choice" data-value="p4_5" data-i18n="builder.q3_opts.p4_5">Para 4–5 personas</button>
+                <button type="button" class="pill-choice" data-value="p6" data-i18n="builder.q3_opts.p6">Para 6+ personas</button>
+              </div>
+            </div>
+
+            <!-- Question 4 (Multi-select) -->
+            <div class="builder-block">
+              <h3 class="builder-q" data-i18n="builder.q4">4. ¿Qué te gustaría añadir? (puedes elegir varios)</h3>
+              <div class="option-pills multi" data-group="addons">
+                <button type="button" class="pill-choice active" data-value="vegetables" data-i18n="builder.q4_opts.vegetables">Verduras</button>
+                <button type="button" class="pill-choice active" data-value="potatoes" data-i18n="builder.q4_opts.potatoes">Patatas</button>
+                <button type="button" class="pill-choice" data-value="mushrooms" data-i18n="builder.q4_opts.mushrooms">Champiñones</button>
+                <button type="button" class="pill-choice" data-value="cup" data-i18n="builder.q4_opts.cup">Vaso / Guarnición (arroz/trigo)</button>
+                <button type="button" class="pill-choice active" data-value="herbs" data-i18n="builder.q4_opts.herbs">Hierbas frescas</button>
+                <button type="button" class="pill-choice active" data-value="lemon" data-i18n="builder.q4_opts.lemon">Limón</button>
+              </div>
+            </div>
+
+            <!-- Wishes & Allergies -->
+            <div class="builder-block two-col">
+              <div class="form-field">
+                <label for="customWishes" data-i18n="builder.wishesLabel">Tus deseos y descripción del plato</label>
+                <textarea id="customWishes" rows="3" data-i18n-placeholder="builder.wishesPlaceholder" placeholder="Describe el plato que te gustaría recibir..."></textarea>
+              </div>
+              <div class="form-field">
+                <label for="customAllergies" data-i18n="builder.allergiesLabel">Alergias alimentarias o ingredientes a evitar</label>
+                <textarea id="customAllergies" rows="3" data-i18n-placeholder="builder.allergiesPlaceholder" placeholder="Ej.: Sin gluten, sin lácteos, sin cebolla..."></textarea>
+              </div>
+            </div>
+
+            <!-- Date, Time & Budget -->
+            <div class="builder-block three-col">
+              <div class="form-field">
+                <label for="customDate" data-i18n="builder.dateLabel">Fecha deseada de entrega / recogida</label>
+                <input type="date" id="customDate" required />
+                <small class="field-hint" data-i18n="builder.dateHelp">Mostramos fechas disponibles (Irina confirma manualmente).</small>
+              </div>
+              <div class="form-field">
+                <label for="customTime" data-i18n="builder.timeLabel">Franja horaria preferida</label>
+                <select id="customTime">
+                  <option value="12:00 – 14:00">12:00 – 14:00</option>
+                  <option value="14:00 – 16:00">14:00 – 16:00</option>
+                  <option value="18:00 – 20:00">18:00 – 20:00</option>
+                  <option value="20:00 – 21:30">20:00 – 21:30</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="customBudget" data-i18n="builder.budgetLabel">Presupuesto orientativo (opcional)</label>
+                <select id="customBudget"></select>
+              </div>
+            </div>
+
+            <!-- Photo Upload -->
+            <div class="builder-block">
+              <label class="builder-q" for="customPhotoInput" data-i18n="builder.photoLabel">Subir foto de referencia del plato deseado (opcional)</label>
+              <p class="field-hint" data-i18n="builder.photoHelp">Puedes adjuntar una foto de lo que te gustaría recibir para que Irina vea exactamente el estilo.</p>
+              <div class="photo-upload-box">
+                <input type="file" id="customPhotoInput" accept="image/*" hidden />
+                <button type="button" class="btn btn-outline btn-sm" id="customPhotoTrigger" data-i18n="builder.photoBtn">Seleccionar foto</button>
+                <div class="photo-preview-wrap" id="customPhotoPreviewWrap" hidden>
+                  <img id="customPhotoPreviewImg" src="" alt="Vista previa del plato deseado" />
+                  <span id="customPhotoFileName" class="photo-filename"></span>
+                  <button type="button" class="btn-link-danger" id="customPhotoClear" data-i18n="builder.photoClear">Quitar foto</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="builder-block builder-contact-box">
+              <h3 class="builder-q" data-i18n="builder.contactTitle">Tus datos de contacto y entrega</h3>
+              <div class="two-col">
+                <div class="form-field">
+                  <label for="clientName" data-i18n="builder.nameLabel">Tu nombre *</label>
+                  <input type="text" id="clientName" required data-i18n-placeholder="builder.namePlaceholder" placeholder="Ej.: María García" />
+                </div>
+                <div class="form-field">
+                  <label for="clientPhone" data-i18n="builder.phoneLabel">Teléfono (WhatsApp o Telegram) *</label>
+                  <input type="tel" id="clientPhone" required data-i18n-placeholder="builder.phonePlaceholder" placeholder="Ej.: +34 612 345 678" />
+                </div>
+              </div>
+
+              <div class="two-col" style="margin-top: 0.75rem;">
+                <div class="form-field">
+                  <span class="field-label-inline" data-i18n="builder.channelLabel">Canal preferido:</span>
+                  <div class="radio-row">
+                    <label class="radio-chip"><input type="radio" name="contactChannel" value="WhatsApp" checked /> WhatsApp</label>
+                    <label class="radio-chip"><input type="radio" name="contactChannel" value="Telegram" /> Telegram</label>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <span class="field-label-inline" data-i18n="builder.deliveryTypeLabel">Modalidad:</span>
+                  <div class="radio-row">
+                    <label class="radio-chip"><input type="radio" name="deliveryMode" value="delivery" checked /> <span data-i18n="builder.deliveryHome">Entrega a domicilio</span></label>
+                    <label class="radio-chip"><input type="radio" name="deliveryMode" value="pickup" /> <span data-i18n="builder.deliveryPickup">Recogida personal</span></label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-field" style="margin-top: 0.75rem;">
+                <label for="clientPostal" data-i18n="builder.postalLabel">Código postal / Zona (ej. 46005)</label>
+                <input type="text" id="clientPostal" placeholder="46005 · Ruzafa, Valencia" />
+              </div>
+
+              <label class="consent-row">
+                <input type="checkbox" id="clientConsent" required />
+                <span data-i18n="builder.consentText">Acepto que Irina procese mis datos y archivos adjuntos para preparar mi presupuesto y contactarme por WhatsApp/Telegram sobre este pedido. *</span>
+              </label>
+
+              <p class="form-error" id="builderErrorMsg" hidden></p>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-block" id="builderSubmitBtn" data-i18n="builder.submitBtn">
+                Enviar solicitud a Irina
+              </button>
+            </div>
+          </form>
+
+          <!-- Live Summary Sidebar -->
+          <aside class="builder-summary-card">
+            <div class="summary-sticky">
+              <span class="pill-badge badge-gold">Custom Dish</span>
+              <h3 data-i18n="builder.liveSummaryTitle">Resumen de tu plato</h3>
+              <div id="builderLiveSummary" class="summary-list"></div>
+              <div class="summary-pipeline-note">
+                <span class="dot-green"></span>
+                <span>Google Sheets + Email + WhatsApp</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Thank You State (shown after submit) -->
+        <div class="thank-you-card" id="builderThankYou" hidden>
+          <div class="thank-you-icon" aria-hidden="true">✓</div>
+          <h2 class="thank-you-title" data-i18n="builder.thankYouTitle">¡Muchas gracias!</h2>
+          <p class="thank-you-sub" data-i18n="builder.thankYouSubtitle">Tu solicitud ha sido enviada con éxito</p>
+          <p class="thank-you-body" data-i18n="builder.thankYouBody">
+            Hemos recibido tu información y nos pondremos en contacto contigo muy pronto para confirmar los detalles del pedido.
+          </p>
+          <div class="thank-you-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="thankYouBackBtn" data-i18n="builder.thankYouBack">Volver al inicio</button>
+            <a href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg" id="thankYouWhatsAppLink" data-i18n="builder.thankYouWhatsApp">
+              También enviar resumen por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="section-pad section-warm-tint" id="about">
+      <div class="container about-grid">
+        <div class="about-photos">
+          <div class="about-photo-main">
+            <img src="photo_2026-12-06_00-12-19.jpg" alt="Irina preparando comida casera en su cocina" />
+          </div>
+          <div class="about-photo-pair">
+            <img src="photo_2026-12-06_00-11-57.jpg" alt="Cocina familiar acogedora de Irina" />
+            <img src="photo_2026-12-06_00-11-06.jpg" alt="Ingredientes frescos del mercado: pescado, limón, romero y tomate" />
+          </div>
+        </div>
+
+        <div class="about-content">
+          <span class="eyebrow" data-i18n="about.eyebrow">Nuestra historia</span>
+          <h2 class="section-title" data-i18n="about.title">El cariño de mamá en cada plato</h2>
+          <p data-i18n="about.p1"></p>
+          <p data-i18n="about.p2"></p>
+          <p data-i18n="about.p3"></p>
+
+          <div class="principles-list">
+            <div class="principle-card">
+              <span class="principle-num">01</span>
+              <div>
+                <h4 data-i18n="about.principle1Title">Ingredientes del día</h4>
+                <p data-i18n="about.principle1Desc"></p>
+              </div>
+            </div>
+            <div class="principle-card">
+              <span class="principle-num">02</span>
+              <div>
+                <h4 data-i18n="about.principle2Title">Trato humano y flexible</h4>
+                <p data-i18n="about.principle2Desc"></p>
+              </div>
+            </div>
+            <div class="principle-card">
+              <span class="principle-num">03</span>
+              <div>
+                <h4 data-i18n="about.principle3Title">Envase listo para disfrutar</h4>
+                <p data-i18n="about.principle3Desc"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery & Pre-order Section -->
+    <section class="section-pad" id="delivery">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="delivery.eyebrow">Envíos y pre-pedidos</span>
+          <h2 class="section-title" data-i18n="delivery.title">Entrega en toda Valencia y provincia</h2>
+          <p class="section-subtitle" data-i18n="delivery.subtitle">
+            Comprueba tu código postal para conocer el coste de entrega, pedido mínimo y condiciones de recogida.
+          </p>
+        </div>
+
+        <div class="delivery-top-grid">
+          <div class="postal-checker-card">
+            <h3 data-i18n="delivery.checkerTitle">Comprobar mi código postal</h3>
+            <form class="postal-form" id="postalCheckerForm">
+              <input type="text" id="postalCodeInput" maxlength="5" inputmode="numeric" data-i18n-placeholder="delivery.checkerPlaceholder" placeholder="Introduce tu CP (ej. 46001)" />
+              <button type="submit" class="btn btn-primary" data-i18n="delivery.checkerBtn">Comprobar</button>
+            </form>
+            <div class="postal-result" id="postalCheckerResult" hidden></div>
+
+            <div class="delivery-extra-info">
+              <div class="info-mini">
+                <strong data-i18n="delivery.preorderTitle">Sistema de pre-pedido</strong>
+                <p data-i18n="delivery.preorderDesc"></p>
+              </div>
+              <div class="info-mini">
+                <strong data-i18n="delivery.hoursTitle">Horario de pedidos y entregas</strong>
+                <p data-i18n="delivery.hoursDesc"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="delivery-photo-card">
+            <img src="photo_2026-12-06_00-11-50.jpg" alt="Bandeja de entrega limpia con pescado al horno y patatas" />
+          </div>
+        </div>
+
+        <div class="zones-grid">
+          <div class="zone-card">
+            <span class="zone-badge bg-green-soft">Zona 1</span>
+            <h4 data-i18n="delivery.zone1Title">Valencia Capital (460xx)</h4>
+            <p data-i18n="delivery.zone1Desc"></p>
+          </div>
+          <div class="zone-card">
+            <span class="zone-badge bg-orange-soft">Zona 2</span>
+            <h4 data-i18n="delivery.zone2Title">Área Metropolitana</h4>
+            <p data-i18n="delivery.zone2Desc"></p>
+          </div>
+          <div class="zone-card">
+            <span class="zone-badge bg-gold-soft">Zona 3</span>
+            <h4 data-i18n="delivery.zone3Title">Resto de Provincia</h4>
+            <p data-i18n="delivery.zone3Desc"></p>
+          </div>
+          <div class="zone-card">
+            <span class="zone-badge bg-brown-soft">Pickup</span>
+            <h4 data-i18n="delivery.pickupTitle">Recogida sin coste</h4>
+            <p data-i18n="delivery.pickupDesc"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="section-pad section-warm-tint" id="reviews">
+      <div class="container">
+        <div class="section-head-split">
+          <div>
+            <span class="eyebrow" data-i18n="reviews.eyebrow">Opiniones reales</span>
+            <h2 class="section-title" data-i18n="reviews.title">Lo que dicen nuestros clientes</h2>
+            <p class="section-subtitle" data-i18n="reviews.subtitle"></p>
+          </div>
+          <div class="reviews-controls">
+            <button type="button" class="btn btn-outline btn-sm" id="openReviewModalBtn" data-i18n="reviews.writeReviewBtn">Dejar mi reseña</button>
+            <div class="carousel-arrows">
+              <button type="button" class="arrow-btn" id="revPrevBtn" aria-label="Anterior">←</button>
+              <button type="button" class="arrow-btn" id="revNextBtn" aria-label="Siguiente">→</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-track" id="reviewsTrack"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-pad" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="contact.eyebrow">Hablemos</span>
+          <h2 class="section-title" data-i18n="contact.title">Contacto directo con Irina</h2>
+          <p class="section-subtitle" data-i18n="contact.subtitle"></p>
+        </div>
+
+        <div class="contact-grid">
+          <a href="#" target="_blank" rel="noopener" class="contact-card contact-wa" id="contactWhatsAppLink">
+            <span class="contact-icon">💬</span>
+            <h3 data-i18n="contact.whatsappTitle">WhatsApp Directo</h3>
+            <p data-i18n="contact.whatsappDesc"></p>
+            <span class="contact-handle" id="contactWhatsAppDisplay">+34 600 000 000</span>
+          </a>
+
+          <a href="#" target="_blank" rel="noopener" class="contact-card contact-tg" id="contactTelegramLink">
+            <span class="contact-icon">✈️</span>
+            <h3 data-i18n="contact.telegramTitle">Telegram</h3>
+            <p data-i18n="contact.telegramDesc"></p>
+            <span class="contact-handle" id="contactTelegramDisplay">@cocina_de_irina</span>
+          </a>
+
+          <div class="contact-card">
+            <span class="contact-icon">📱</span>
+            <h3 data-i18n="contact.socialTitle">Síguenos en redes</h3>
+            <div class="social-pills">
+              <a href="#" target="_blank" rel="noopener" id="socialIgLink">Instagram</a>
+              <a href="#" target="_blank" rel="noopener" id="socialTtLink">TikTok</a>
+              <a href="#" target="_blank" rel="noopener" id="socialFbLink">Facebook</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-icon">📍</span>
+            <h3 data-i18n="contact.areaTitle">Zona de servicio</h3>
+            <p data-i18n="contact.areaDesc"></p>
+            <strong class="hours-line" data-i18n="contact.hoursTitle">Horario de atención</strong>
+            <span class="hours-sub" data-i18n="contact.hoursDesc"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-i18n="footer.rights">Cocina de Irina · Comida casera artesanal en Valencia.</strong>
+        <p data-i18n="footer.privacy">Datos tratados solo para gestionar tus pedidos bajo consentimiento.</p>
+      </div>
+      <button type="button" class="footer-admin-link" id="openAdminPanelBtn" data-i18n="footer.panelLink">Panel de Irina</button>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="mobile-sticky-bar">
+    <a href="#menu" class="msb-btn msb-outline" data-i18n="nav.menu">Menú</a>
+    <a href="#custom-dish" class="msb-btn msb-primary" data-i18n="nav.custom">Crear plato</a>
+    <a href="#" target="_blank" rel="noopener" class="msb-btn msb-wa" id="mobileStickyWa">WhatsApp</a>
+  </div>
+
+  <!-- Favorites Drawer Modal -->
+  <div class="modal-backdrop" id="favoritesModal" hidden>
+    <div class="modal-card modal-drawer" role="dialog" aria-modal="true" aria-labelledby="favModalTitle">
+      <div class="modal-head">
+        <h3 id="favModalTitle" data-i18n="favorites.title">Tus platos favoritos</h3>
+        <button type="button" class="modal-close" data-close-modal="favoritesModal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-body" id="favoritesBody"></div>
+    </div>
+  </div>
+
+  <!-- Pre-order Modal (for specific dishes) -->
+  <div class="modal-backdrop" id="preorderModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="preorderModalTitle">
+      <div class="modal-head">
+        <h3 id="preorderModalTitle" data-i18n="preorderModal.title">Reservar plato</h3>
+        <button type="button" class="modal-close" data-close-modal="preorderModal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="preorder-dish-banner" id="preorderDishBanner"></div>
+        <form id="preorderForm" novalidate>
+          <div class="two-col">
+            <div class="form-field">
+              <label for="poDate" data-i18n="preorderModal.dateLabel">Fecha deseada *</label>
+              <input type="date" id="poDate" required />
+            </div>
+            <div class="form-field">
+              <label for="poTime" data-i18n="preorderModal.timeLabel">Hora deseada *</label>
+              <select id="poTime">
+                <option value="12:00 – 14:00">12:00 – 14:00</option>
+                <option value="14:00 – 16:00">14:00 – 16:00</option>
+                <option value="18:00 – 20:00">18:00 – 20:00</option>
+                <option value="20:00 – 21:30">20:00 – 21:30</option>
+              </select>
+            </div>
+          </div>
+          <div class="two-col" style="margin-top: 0.75rem;">
+            <div class="form-field">
+              <label for="poName" data-i18n="preorderModal.nameLabel">Tu nombre *</label>
+              <input type="text" id="poName" required />
+            </div>
+            <div class="form-field">
+              <label for="poPhone" data-i18n="preorderModal.phoneLabel">Teléfono (WhatsApp/Telegram) *</label>
+              <input type="tel" id="poPhone" required />
+            </div>
+          </div>
+          <div class="form-field" style="margin-top: 0.75rem;">
+            <label for="poNotes" data-i18n="preorderModal.notesLabel">Notas o alergias (opcional)</label>
+            <textarea id="poNotes" rows="2"></textarea>
+          </div>
+          <label class="consent-row">
+            <input type="checkbox" id="poConsent" required />
+            <span data-i18n="preorderModal.consent">Autorizo el uso de mis datos para confirmar este pedido. *</span>
+          </label>
+          <p class="form-error" id="poErrorMsg" hidden></p>
+          <div class="modal-actions-stack">
+            <button type="submit" class="btn btn-primary btn-block" data-i18n="preorderModal.confirmBtn">Confirmar reserva</button>
+            <a href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-block" id="poDirectWaLink" data-i18n="preorderModal.orWhatsApp">O pedir directo por WhatsApp</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leave Review Modal -->
+  <div class="modal-backdrop" id="reviewModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+      <div class="modal-head">
+        <h3 id="reviewModalTitle" data-i18n="reviews.modalTitle">Comparte tu experiencia</h3>
+        <button type="button" class="modal-close" data-close-modal="reviewModal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="field-hint" data-i18n="reviews.modalNote"></p>
+        <form id="reviewForm" novalidate>
+          <div class="two-col">
+            <div class="form-field">
+              <label for="revName" data-i18n="reviews.revName">Tu nombre *</label>
+              <input type="text" id="revName" required />
+            </div>
+            <div class="form-field">
+              <label for="revZone" data-i18n="reviews.revZone">Barrio o localidad</label>
+              <input type="text" id="revZone" placeholder="Ruzafa, Valencia" />
+            </div>
+          </div>
+          <div class="form-field" style="margin-top: 0.75rem;">
+            <label data-i18n="reviews.revRating">Tu valoración:</label>
+            <div class="star-picker" id="revStarPicker">
+              <button type="button" data-star="1" class="active">★</button>
+              <button type="button" data-star="2" class="active">★</button>
+              <button type="button" data-star="3" class="active">★</button>
+              <button type="button" data-star="4" class="active">★</button>
+              <button type="button" data-star="5" class="active">★</button>
+            </div>
+          </div>
+          <div class="form-field" style="margin-top: 0.75rem;">
+            <label for="revText" data-i18n="reviews.revText">Tu opinión *</label>
+            <textarea id="revText" rows="3" required></textarea>
+          </div>
+          <div class="form-field" style="margin-top: 0.75rem;">
+            <label for="revPhoto" data-i18n="reviews.revPhoto">Foto de tu pedido (opcional)</label>
+            <input type="file" id="revPhoto" accept="image/*" />
+          </div>
+          <label class="consent-row">
+            <input type="checkbox" id="revConsent" required />
+            <span data-i18n="reviews.revConsent">Doy mi permiso expreso para publicar mi reseña y foto tras revisión. *</span>
+          </label>
+          <p class="form-error" id="revErrorMsg" hidden></p>
+          <p class="form-success" id="revSuccessMsg" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="reviews.revSubmit">Enviar reseña</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin / Irina Local Panel Modal -->
+  <div class="modal-backdrop" id="adminModal" hidden>
+    <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+      <div class="modal-head">
+        <h3 id="adminModalTitle" data-i18n="admin.title">Panel de pedidos y reseñas</h3>
+        <button type="button" class="modal-close" data-close-modal="adminModal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-body" id="adminBody"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" hidden>
+    <div class="lightbox-wrap">
+      <button type="button" class="lightbox-close" data-close-modal="lightboxModal" aria-label="Cerrar">×</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
